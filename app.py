@@ -58,11 +58,11 @@ with tab2:
         ressources_web = [
             {"cat": "TP R en ligne", "titre": "Notebook Google Colab — R base", "url": "https://google.com"},
             {"cat": "Dossier Drive", "titre": "Google Drive — Archives Cours & TD", "url": "https://google.com"},
-            {"cat":"https://karimbensaid-design.github.io/anova2_avec-_R/anova2_cours.html"},
+            {"cat": "https://karimbensaid-design.github.io/anova2_avec-_R/anova2_cours.html"},
             {"cat": "https://karimbensaid-design.github.io/anova2_interaction/anova2_avec_rep_formulaire.html"},
-            {"cat":"https://karimbensaid-design.github.io/reg-simple/reg_simple2.html"},
-            {"cat":  "https://karimbensaid-design.github.io/regression-multiple/reg-multiple.html"},
-            {"cat":"https://karimbensaid-design.github.io/regression-logistique/reg-log3.html"},
+            {"cat": "https://karimbensaid-design.github.io/reg-simple/reg_simple2.html"},
+            {"cat": "https://karimbensaid-design.github.io/regression-multiple/reg-multiple.html"},
+            {"cat": "https://karimbensaid-design.github.io/regression-logistique/reg-log3.html"},
             {"cat": "Quarto Live", "titre": "Exercices interactifs Quarto", "url": "https://karimbensaid-design.github.io/tp3_import_data/tp3_import_data.html"}
         ]
         for res in ressources_web:
