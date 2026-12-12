@@ -50,39 +50,81 @@ with tab1:
         for i, tp in enumerate(tps, 1):
             st.checkbox(tp, key=f"tp_{i}")
 
+def afficher_fichiers_dossier(chemin_dossier, cle_prefix):
+    """Affiche les boutons de téléchargement pour un sous-dossier donné."""
+    if os.path.exists(chemin_dossier) and os.listdir(chemin_dossier):
+        for nom_fichier in sorted(os.listdir(chemin_dossier)):
+            chemin = os.path.join(chemin_dossier, nom_fichier)
+            if os.path.isfile(chemin):
+                with open(chemin, "rb") as f:
+                    st.download_button(
+                        f"📄 Télécharger : {nom_fichier}",
+                        f.read(),
+                        file_name=nom_fichier,
+                        key=f"{cle_prefix}_{nom_fichier}",
+                        use_container_width=True
+                    )
+    else:
+        st.info(f"📂 Aucun fichier déposé dans `{chemin_dossier}/` pour le moment.")
+
 with tab2:
     st.subheader("Ressources pédagogiques (Cours, TD & TP)")
-    col_liens, col_fichiers = st.columns([1.1, 1])
-    with col_liens:
-        st.markdown("### 🌐 Espaces interactifs & Cloud")
-        ressources_web = [
-            {"cat": "TP R en ligne", "titre": "stat-descriptive", "url": "https://colab.research.google.com/drive/1FX-Aq5Y8FsgsHp087Fukujl3qaxXmVdz?  usp=sharing"},
-            {"cat": "Dossier Drive", "titre": "Google Drive — Archives Cours & TD", "url": "https://docs.google.com/spreadsheets/d/1e6Y3dCDSsxNuheOnxkZTD2nrLPBZQMtnlY3LltQ3Xr8/edit?usp=sharing"},
-            {"cat": "Cours", "titre": "anova2","url": "https://karimbensaid-design.github.io/anova2_avec-_R/anova2_cours.html"},
-            {"cat": "Cours", "titre": "anova2_avec rep", "url":"https://karimbensaid-design.github.io/anova2_interaction/anova2_avec_rep_formulaire.html"},
-            {"cat": "Cours", "titre": "Regression simple", "url":"https://karimbensaid-design.github.io/reg-simple/reg_simple2.html"},
-            {"cat": "Cours", "titre": "Régression multiple", "url": "https://karimbensaid-design.github.io/regression-multiple/reg-multiple.html"},
-            {"cat": "Cours", "titre": "Régression logistique", "url": "https://karimbensaid-design.github.io/regression-logistique/reg-log3.html"},
+    
+    # Création de 3 sous-onglets distincts
+    sub_cours, sub_td, sub_tp = st.tabs(["📖 Cours Magistraux", "✏️ Travaux Dirigés (TD)", "💻 Travaux Pratiques (TP)"])
 
-            {"cat": "Quarto Live", "titre": "Exercices interactifs Quarto", "url": "https://karimbensaid-design.github.io/tp3_import_data/tp3_import_data.html"}
-        ]
-        for res in ressources_web:
-            with st.container(border=True):
-                st.markdown(f"**[{res['cat']}] {res['titre']}**")
-                st.link_button("🔗 Ouvrir la ressource", res["url"], use_container_width=True)
-    with col_fichiers:
-        st.markdown("### 📥 Téléchargement direct (PDF, Scripts .R, CSV)")
-        dossier_supports = "supports"
-        if os.path.exists(dossier_supports) and os.listdir(dossier_supports):
-            for nom_fichier in sorted(os.listdir(dossier_supports)):
-                chemin = os.path.join(dossier_supports, nom_fichier)
-                if os.path.isfile(chemin):
-                    with open(chemin, "rb") as f:
-                        st.download_button(f"📄 Télécharger : {nom_fichier}", f.read(), file_name=nom_fichier, key=f"dl_{nom_fichier}", use_container_width=True)
-        else:
-            st.info("📂 Déposez vos fichiers PDF, `.R` ou `.csv` dans le dossier `supports/` pour les afficher ici.")
+    # --- 1. SOUS-ONGLET COURS ---
+    with sub_cours:
+        c_liens, c_fichiers = st.columns([1.1, 1])
+        with c_liens:
+            st.markdown("### 🌐 Supports de cours en ligne")
+            liens_cours = [
+                {"titre": "ANOVA à 2 facteurs", "url": "https://karimbensaid-design.github.io/anova2_avec-_R/anova2_cours.html"},
+                {"titre": "ANOVA 2 facteurs avec répétition (Interaction)", "url": "https://karimbensaid-design.github.io/anova2_interaction/anova2_avec_rep_formulaire.html"},
+                {"titre": "Régression linéaire simple", "url": "https://karimbensaid-design.github.io/reg-simple/reg_simple2.html"},
+                {"titre": "Régression multiple", "url": "https://karimbensaid-design.github.io/regression-multiple/reg-multiple.html"},
+                {"titre": "Régression logistique", "url": "https://karimbensaid-design.github.io/regression-logistique/reg-log3.html"},
+            ]
+            for item in liens_cours:
+                with st.container(border=True):
+                    st.markdown(f"**📖 {item['titre']}**")
+                    st.link_button("🔗 Ouvrir le cours", item["url"], use_container_width=True)
+        with c_fichiers:
+            st.markdown("### 📥 Polycopiés & PDF")
+            afficher_fichiers_dossier("supports/cours", "dl_cours")
 
-with tab3:
+    # --- 2. SOUS-ONGLET TD ---
+    with sub_td:
+        td_liens, td_fichiers = st.columns([1.1, 1])
+        with td_liens:
+            st.markdown("### 🌐 Archives & Feuilles de calcul")
+            liens_td = [
+                {"titre": "Google Drive — Archives Cours & TD", "url": "https://docs.google.com/spreadsheets/d/1e6Y3dCDSsxNuheOnxkZTD2nrLPBZQMtnlY3LltQ3Xr8/edit?usp=sharing"},
+            ]
+            for item in liens_td:
+                with st.container(border=True):
+                    st.markdown(f"**✏️ {item['titre']}**")
+                    st.link_button("🔗 Accéder au Drive", item["url"], use_container_width=True)
+        with td_fichiers:
+            st.markdown("### 📥 Séries de TD & Corrigés (PDF)")
+            afficher_fichiers_dossier("supports/td", "dl_td")
+
+    # --- 3. SOUS-ONGLET TP ---
+    with sub_tp:
+        tp_liens, tp_fichiers = st.columns([1.1, 1])
+        with tp_liens:
+            st.markdown("### 🌐 Notebooks & Exercices R interactifs")
+            liens_tp = [
+                {"cat": "Google Colab", "titre": "TP Statistique descriptive (R Base)", "url": "https://colab.research.google.com/drive/1FX-Aq5Y8FsgsHp087Fukujl3qaxXmVdz?usp=sharing"},
+                {"cat": "Quarto Live", "titre": "TP3 : Importation de données en R", "url": "https://karimbensaid-design.github.io/tp3_import_data/tp3_import_data.html"},
+            ]
+            for item in liens_tp:
+                with st.container(border=True):
+                    st.markdown(f"**💻 [{item['cat']}] {item['titre']}**")
+                    st.link_button("🔗 Lancer le TP en ligne", item["url"], use_container_width=True)
+        with tp_fichiers:
+            st.markdown("### 📥 Scripts `.R` & Jeux de données (`.csv`, `.xlsx`)")
+            afficher_fichiers_dossier("supports/tp", "dl_tp")with tab3:
     mode_labo = st.radio("Démonstration :", ["1. Test de Student", "2. ANOVA 2 facteurs & Interaction"], horizontal=True)
     st.divider()
     if "Student" in mode_labo:
