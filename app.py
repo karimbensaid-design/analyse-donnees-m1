@@ -56,7 +56,7 @@ with tab2:
     with col_liens:
         st.markdown("### 🌐 Espaces interactifs & Cloud")
         ressources_web = [
-            {"cat": "TP R en ligne", "titre": "stat-descriptive", "url": "https://colab.research.google.com/drive/1FX-Aq5Y8FsgsHp087Fukujl3qaxXmVdz?  usp=sharing""},
+            {"cat": "TP R en ligne", "titre": "stat-descriptive", "url": "https://colab.research.google.com/drive/1FX-Aq5Y8FsgsHp087Fukujl3qaxXmVdz?  usp=sharing"},
             {"cat": "Dossier Drive", "titre": "Google Drive — Archives Cours & TD", "url": "https://google.com"},
             {"cat": "Cours", "titre": "anova2","url": "https://karimbensaid-design.github.io/anova2_avec-_R/anova2_cours.html"},
             {"cat": "Cours", "titre": "anova2_avec rep", "url":"https://karimbensaid-design.github.io/anova2_interaction/anova2_avec_rep_formulaire.html"},
