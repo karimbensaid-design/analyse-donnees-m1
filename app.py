@@ -30,10 +30,10 @@ with tab1:
     with col_cours:
         st.markdown("### 📖 Cours Magistral")
         chapitres = [
-            "Chapitre 1 : Notions fondamentales sur les tests d'hypothèse",
-            "Chapitre 2 : Tests usuels (Student, Mann-Whitney, Khi-deux)",
-            "Chapitre 3 : Analyse de la variance (ANOVA 1 & 2 facteurs, interaction)",
-            "Chapitre 4 : Analyse de la régression (linéaire simple, multiple, logistique)",
+            "Chapitre 1 : Notions fondamentales sur les tests d'hypothèse --fait--",
+            "Chapitre 2 : Tests usuels (Student, Mann-Whitney, Khi-deux)--fait--",
+            "Chapitre 3 : Analyse de la variance (ANOVA 1 & 2 facteurs, interaction) --fait--",
+            "Chapitre 4 : Analyse de la régression (linéaire simple, multiple, logistique) --fait--",
             "Chapitre 5 : Analyses multivariées (Notions générales, ACP)"
         ]
         for i, chap in enumerate(chapitres, 1):
@@ -41,11 +41,11 @@ with tab1:
     with col_tp:
         st.markdown("### 💻 Travaux Pratiques (Logiciel R)")
         tps = [
-            "TP 1 : Prise en main du logiciel R et de l'environnement",
-            "TP 2 : Création de données : vecteurs, variables et data.frames",
-            "TP 3 : Importation d'une base de données externe (Excel, CSV)",
-            "TP 4 : Description de données (résumés numériques et graphiques)",
-            "TP 5 : Analyse de données (tests statistiques et modélisation)"
+            "TP 1 : Prise en main du logiciel R et de l'environnement --fait--",
+            "TP 2 : Création de données : vecteurs, variables et data.frames --fait--",
+            "TP 3 : Importation d'une base de données externe (Excel, CSV) --fait--",
+            "TP 4 : Description de données (résumés numériques et graphiques)--fait--",
+            "TP 5 : Analyse de données (tests statistiques et modélisation)--fait--"
         ]
         for i, tp in enumerate(tps, 1):
             st.checkbox(tp, key=f"tp_{i}")
