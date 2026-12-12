@@ -124,7 +124,9 @@ with tab2:
                     st.link_button("🔗 Lancer le TP en ligne", item["url"], use_container_width=True)
         with tp_fichiers:
             st.markdown("### 📥 Scripts `.R` & Jeux de données (`.csv`, `.xlsx`)")
-            afficher_fichiers_dossier("supports/tp", "dl_tp")with tab3:
+            afficher_fichiers_dossier("supports/tp", "dl_tp")
+            
+with tab3:
     mode_labo = st.radio("Démonstration :", ["1. Test de Student", "2. ANOVA 2 facteurs & Interaction"], horizontal=True)
     st.divider()
     if "Student" in mode_labo:
