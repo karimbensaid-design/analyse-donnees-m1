@@ -173,7 +173,7 @@ with tab3:
         with col_t:
             st.dataframe(table_anova.style.format("{:.4f}"), use_container_width=True)
     else:
-            st.info("📂 Déposez vos fichiers PDF, `.R` ou `.csv` dans le dossier `supports/` pour les afficher ici.")
+        st.info("📂 Déposez vos fichiers PDF, `.R` ou `.csv` dans le dossier `supports/` pour les afficher ici.")
 
 
 
